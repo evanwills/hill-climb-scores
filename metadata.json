@@ -1,0 +1,5 @@
+{
+  "name": "HillClimbScores",
+  "description": "Web application for tracking and viewing HillClimbScores.",
+  "requestFramePermissions": []
+}

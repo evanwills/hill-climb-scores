@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hill Climb Racing Scores">
+  <rect width="512" height="512" rx="96" fill="#c83219" />
+  <path d="M56 380 C130 370, 175 230, 250 220 C315 212, 345 290, 456 172 L456 416 L56 416 Z" fill="#0d1117" opacity="0.24" />
+  <path d="M56 364 C132 354, 178 214, 252 204 C318 196, 350 272, 456 154" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="252" cy="204" r="24" fill="#ffffff" />
+  <circle cx="436" cy="176" r="22" fill="#fbbf24" />
+</svg>

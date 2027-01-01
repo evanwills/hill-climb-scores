@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HillClimbScores</title>
+    <meta
+      name="description"
+      content="Offline-first PWA to record and view statistical information for vehicle and stage high scores in Hill Climb Racing (original)."
+    />
+    <meta property="og:title" content="HillClimbScores" />
+    <meta
+      property="og:description"
+      content="Offline-first PWA to record and view statistical information for vehicle and stage high scores in Hill Climb Racing (original)."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#c83219" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="HCR Scores" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (() => {
+        try {
+          const pref = localStorage.getItem('hcr-theme');
+          if (pref === 'light' || pref === 'dark') {
+            document.documentElement.dataset.theme = pref;
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <hcr-app></hcr-app>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

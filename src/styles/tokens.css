@@ -1,0 +1,170 @@
+@layer reset, tokens, base;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* Typography — 2+1 font system */
+    --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+    --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Spacing & radii */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast: 140ms;
+    --dur-mid: 200ms;
+
+    /* Light palette — 60% cool-neutral canvas, 30% surfaces/hairlines, 10% racing crimson */
+    --bg-canvas: #f5f7fa;
+    --bg-surface: #ffffff;
+    --bg-subtle: #edf1f6;
+    --bg-hover: #e5ebf3;
+    --bg-active: #dce4ef;
+
+    --border-hairline: #d3dce6;
+    --border-strong: #9aa8b8;
+
+    --text-primary: #0f172a;
+    --text-secondary: #415066;
+    --text-muted: #52627a; /* >= 5.9:1 on #ffffff, >= 5.4:1 on #f5f7fa */
+
+    --accent-bg: #c23018; /* >= 5.7:1 with #ffffff */
+    --accent-bg-hover: #9f2511;
+    --accent-fg: #ffffff;
+    --accent-text: #b12913; /* >= 6.4:1 on #ffffff */
+    --accent-soft: #fbeae7;
+
+    --positive: #136b3a; /* >= 6.5:1 on #ffffff */
+    --positive-soft: #e6f6ec;
+    --caution: #8f5300; /* >= 5.8:1 on #ffffff */
+    --caution-soft: #fef4e2;
+    --danger: #b41d1d; /* >= 6.6:1 on #ffffff */
+    --danger-soft: #fdeaea;
+
+    --focus-ring: #0b57d0;
+    --shadow-dialog: 0 20px 50px rgba(15, 23, 42, 0.22);
+    --backdrop-bg: rgba(15, 23, 42, 0.56);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      color-scheme: dark;
+      --bg-canvas: #0d1117;
+      --bg-surface: #161b22;
+      --bg-subtle: #1f2630;
+      --bg-hover: #26303d;
+      --bg-active: #2e3a4a;
+
+      --border-hairline: #303946;
+      --border-strong: #5c6b7e;
+
+      --text-primary: #f0f4f8;
+      --text-secondary: #bcc8d6;
+      --text-muted: #98a6b8; /* >= 7.1:1 on #161b22 */
+
+      --accent-bg: #ee5c3e; /* >= 6.1:1 with #0d1117 */
+      --accent-bg-hover: #f57358;
+      --accent-fg: #0d1117;
+      --accent-text: #ff8a70; /* >= 7.8:1 on #161b22 */
+      --accent-soft: #311a16;
+
+      --positive: #4ade80; /* >= 10.6:1 on #161b22 */
+      --positive-soft: #122b1d;
+      --caution: #fbbf24; /* >= 10.8:1 on #161b22 */
+      --caution-soft: #2e2410;
+      --danger: #f87171; /* >= 6.9:1 on #161b22 */
+      --danger-soft: #32181a;
+
+      --focus-ring: #7cc4fa;
+      --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --backdrop-bg: rgba(1, 4, 9, 0.72);
+    }
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg-canvas: #0d1117;
+    --bg-surface: #161b22;
+    --bg-subtle: #1f2630;
+    --bg-hover: #26303d;
+    --bg-active: #2e3a4a;
+
+    --border-hairline: #303946;
+    --border-strong: #5c6b7e;
+
+    --text-primary: #f0f4f8;
+    --text-secondary: #bcc8d6;
+    --text-muted: #98a6b8;
+
+    --accent-bg: #ee5c3e;
+    --accent-bg-hover: #f57358;
+    --accent-fg: #0d1117;
+    --accent-text: #ff8a70;
+    --accent-soft: #311a16;
+
+    --positive: #4ade80;
+    --positive-soft: #122b1d;
+    --caution: #fbbf24;
+    --caution-soft: #2e2410;
+    --danger: #f87171;
+    --danger-soft: #32181a;
+
+    --focus-ring: #7cc4fa;
+    --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.65);
+    --backdrop-bg: rgba(1, 4, 9, 0.72);
+  }
+}
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
